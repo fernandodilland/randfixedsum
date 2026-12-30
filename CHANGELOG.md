@@ -6,6 +6,14 @@ to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- The paper with the proofs and the tests, in the README and in `CITATION.cff`.
+
+### Changed
+
+- The README says how much the exact sum of the parts differs from the total.
+
 ## [1.0.0] - 2026-12-29
 
 First release.

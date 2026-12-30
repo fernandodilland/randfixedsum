@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/randfixedsum?style=social&logo=rust)](https://crates.io/crates/randfixedsum)
 [![docs.rs](https://img.shields.io/docsrs/randfixedsum?style=social&logo=docsdotrs)](https://docs.rs/randfixedsum)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/randfixedsum/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/randfixedsum/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25804147-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25804147)
 
 Números al azar que suman un total, cada uno entre dos límites, y con todas las combinaciones
 igual de probables.
@@ -48,12 +49,23 @@ cargo add randfixedsum rand
 - Si el total no es posible con esos límites, `new` devuelve un error que dice entre cuáles tiene
   que estar.
 
+## Artículo
+
+La demostración de que todas las combinaciones son igual de probables, un límite para el
+efecto del redondeo y el sesgo exacto de dividir números al azar entre su suma están en un
+preprint de
+[Fernando Dilland](https://orcid.org/0009-0009-4639-2082): ["Uniform Random Vectors with a Fixed Sum: Proof, Rounding Errors and the Bias of Normalisation"](https://doi.org/10.5281/zenodo.25804147), 2026 (en inglés).
+
+Para citar el artículo o esta librería, usa [CITATION.cff](../CITATION.cff).
+
 ## Antes de usarla
 
 - `Reals` no acepta límites distintos para cada parte. Eso necesita otro método, como el de
   [drs](https://pypi.org/project/drs/) en Python.
-- Los números reales suman el total salvo por el redondeo de las últimas cifras. En 8,000 muestras
-  de 5 a 5,000 partes entre 0 y 1, la mayor diferencia fue de 2 partes en 10¹⁶.
+- Los números reales suman el total salvo por el redondeo de las últimas cifras. En 8,000
+  muestras de 5 a 5,000 partes entre 0 y 1, sumadas en el orden en que salen, la mayor
+  diferencia fue de 2.2 × 10⁻¹⁶ del total. Su suma exacta difiere un poco más: hasta 5.1 × 10⁻¹⁵
+  con 5,000 partes.
 - `Integers` ocupa memoria y tiempo en proporción a las partes multiplicadas por lo que hay que
   repartir sobre los límites más bajos. Para repartir millones, usa `Reals` y redondea, si no
   importa una diferencia pequeña. Los dos devuelven un error si necesitarían más de 256 MB.

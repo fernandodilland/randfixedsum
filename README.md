@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/randfixedsum?style=social&logo=rust)](https://crates.io/crates/randfixedsum)
 [![docs.rs](https://img.shields.io/docsrs/randfixedsum?style=social&logo=docsdotrs)](https://docs.rs/randfixedsum)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/randfixedsum/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/randfixedsum/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25804147-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25804147)
 
 Random numbers that add up to a total, each one between two limits, with all the combinations
 equally likely.
@@ -47,12 +48,22 @@ cargo add randfixedsum rand
 - If the total is not possible with those limits, `new` returns an error that says between which
   ones it has to be.
 
+## Paper
+
+The proof that all the combinations are equally likely, a bound on the effect of rounding,
+and the exact bias of dividing random numbers by their sum are in a preprint by
+[Fernando Dilland](https://orcid.org/0009-0009-4639-2082): ["Uniform Random Vectors with a Fixed Sum: Proof, Rounding Errors and the Bias of Normalisation"](https://doi.org/10.5281/zenodo.25804147), 2026.
+
+To cite the paper or this crate, use [CITATION.cff](CITATION.cff).
+
 ## Before you use it
 
 - `Reals` does not accept different limits for each part. That needs another method, such as that of
   [drs](https://pypi.org/project/drs/) in Python.
 - The real numbers add up to the total except for the rounding of the last digits. In 8,000
-  samples from 5 to 5,000 parts between 0 and 1, the largest difference was 2 parts in 10¹⁶.
+  samples from 5 to 5,000 parts between 0 and 1, added in the order in which they come, the
+  largest difference was 2.2 × 10⁻¹⁶ of the total. Their exact sum differs a little more: up to
+  5.1 × 10⁻¹⁵ with 5,000 parts.
 - `Integers` takes memory and time in proportion to the parts multiplied by what there is to
   share over the lowest limits. To share millions, use `Reals` and round, if a small difference
   does not matter. Both return an error if they would need more than 256 MB.

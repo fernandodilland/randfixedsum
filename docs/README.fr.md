@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/randfixedsum?style=social&logo=rust)](https://crates.io/crates/randfixedsum)
 [![docs.rs](https://img.shields.io/docsrs/randfixedsum?style=social&logo=docsdotrs)](https://docs.rs/randfixedsum)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/randfixedsum/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/randfixedsum/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25804147-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25804147)
 
 Des nombres aléatoires dont la somme est un total donné, chacun compris entre deux limites, et
 avec toutes les combinaisons également probables.
@@ -49,12 +50,23 @@ cargo add randfixedsum rand
 - Si le total est impossible avec ces limites, `new` renvoie une erreur qui indique entre quelles
   valeurs il doit se trouver.
 
+## Article
+
+La démonstration que toutes les combinaisons sont également probables, une borne de l'effet
+de l'arrondi et le biais exact de la division de nombres aléatoires par leur somme se
+trouvent dans une prépublication de
+[Fernando Dilland](https://orcid.org/0009-0009-4639-2082) : ["Uniform Random Vectors with a Fixed Sum: Proof, Rounding Errors and the Bias of Normalisation"](https://doi.org/10.5281/zenodo.25804147), 2026 (en anglais).
+
+Pour citer l'article ou ce crate, utilisez [CITATION.cff](../CITATION.cff).
+
 ## Avant de l'utiliser
 
 - `Reals` n'accepte pas de limites différentes pour chaque part. Il faut pour cela une autre
   méthode, comme celle de [drs](https://pypi.org/project/drs/) en Python.
 - La somme des nombres réels donne le total, à l'arrondi des derniers chiffres près. Sur 8 000
-  échantillons de 5 à 5 000 parts entre 0 et 1, le plus grand écart était de 2 parts sur 10¹⁶.
+  échantillons de 5 à 5 000 parts entre 0 et 1, additionnées dans l'ordre où elles sortent, le
+  plus grand écart était de 2,2 × 10⁻¹⁶ du total. Leur somme exacte s'en écarte un peu plus :
+  jusqu'à 5,1 × 10⁻¹⁵ avec 5 000 parts.
 - `Integers` consomme de la mémoire et du temps en proportion du nombre de parts multiplié par ce
   qu'il reste à répartir au-dessus des limites basses. Pour répartir des millions, utilisez
   `Reals` et arrondissez, si un petit écart n'a pas d'importance. Les deux renvoient une erreur

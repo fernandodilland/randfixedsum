@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/randfixedsum?style=social&logo=rust)](https://crates.io/crates/randfixedsum)
 [![docs.rs](https://img.shields.io/docsrs/randfixedsum?style=social&logo=docsdotrs)](https://docs.rs/randfixedsum)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/randfixedsum/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/randfixedsum/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25804147-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25804147)
 
 Zufallszahlen, die eine Gesamtsumme ergeben, jede zwischen zwei Grenzen, wobei alle
 Kombinationen gleich wahrscheinlich sind.
@@ -49,13 +50,23 @@ cargo add randfixedsum rand
 - Wenn die Gesamtsumme mit diesen Grenzen nicht möglich ist, gibt `new` einen Fehler zurück,
   der sagt, zwischen welchen Werten sie liegen muss.
 
+## Artikel
+
+Der Beweis, dass alle Kombinationen gleich wahrscheinlich sind, eine Schranke für die
+Wirkung der Rundung und die genaue Verzerrung, wenn man Zufallszahlen durch ihre Summe
+teilt, stehen in einem Preprint von
+[Fernando Dilland](https://orcid.org/0009-0009-4639-2082): ["Uniform Random Vectors with a Fixed Sum: Proof, Rounding Errors and the Bias of Normalisation"](https://doi.org/10.5281/zenodo.25804147), 2026 (auf Englisch).
+
+Um den Artikel oder dieses Crate zu zitieren, verwende [CITATION.cff](../CITATION.cff).
+
 ## Bevor du es verwendest
 
 - `Reals` akzeptiert keine unterschiedlichen Grenzen je Teil. Dafür braucht es eine andere
   Methode, etwa die von [drs](https://pypi.org/project/drs/) in Python.
 - Die reellen Zahlen ergeben die Gesamtsumme bis auf die Rundung der letzten Stellen. In 8.000
-  Stichproben mit 5 bis 5.000 Teilen zwischen 0 und 1 war die größte Abweichung 2 Teile
-  in 10¹⁶.
+  Stichproben mit 5 bis 5.000 Teilen zwischen 0 und 1, in der ausgegebenen Reihenfolge addiert,
+  war die größte Abweichung das 2,2 × 10⁻¹⁶-Fache der Gesamtsumme. Ihre exakte Summe weicht
+  etwas mehr ab: bis zum 5,1 × 10⁻¹⁵-Fachen bei 5.000 Teilen.
 - `Integers` braucht Speicher und Zeit im Verhältnis zu den Teilen mal dem, was über die
   unteren Grenzen hinaus zu verteilen ist. Um Millionen zu verteilen, nimm `Reals` und runde,
   wenn eine kleine Abweichung keine Rolle spielt. Beide geben einen Fehler zurück, wenn sie

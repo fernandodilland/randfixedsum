@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/randfixedsum?style=social&logo=rust)](https://crates.io/crates/randfixedsum)
 [![docs.rs](https://img.shields.io/docsrs/randfixedsum?style=social&logo=docsdotrs)](https://docs.rs/randfixedsum)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/randfixedsum/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/randfixedsum/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25804147-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25804147)
 
 Números aleatórios que somam um total, cada um entre dois limites, com todas as combinações
 igualmente prováveis.
@@ -47,12 +48,23 @@ cargo add randfixedsum rand
 - Se o total não é possível com esses limites, `new` devolve um erro que diz entre quais ele
   precisa estar.
 
+## Artigo
+
+A demonstração de que todas as combinações são igualmente prováveis, um limite para o efeito
+do arredondamento e o viés exato de dividir números aleatórios pela sua soma estão em um
+preprint de
+[Fernando Dilland](https://orcid.org/0009-0009-4639-2082): ["Uniform Random Vectors with a Fixed Sum: Proof, Rounding Errors and the Bias of Normalisation"](https://doi.org/10.5281/zenodo.25804147), 2026 (em inglês).
+
+Para citar o artigo ou este crate, use [CITATION.cff](../CITATION.cff).
+
 ## Antes de usar
 
 - `Reals` não aceita limites diferentes para cada parte. Isso exige outro método, como o do
   [drs](https://pypi.org/project/drs/) em Python.
 - Os números reais somam o total, salvo pelo arredondamento dos últimos dígitos. Em 8.000
-  amostras de 5 a 5.000 partes entre 0 e 1, a maior diferença foi de 2 partes em 10¹⁶.
+  amostras de 5 a 5.000 partes entre 0 e 1, somadas na ordem em que saem, a maior diferença foi
+  de 2,2 × 10⁻¹⁶ do total. A sua soma exata difere um pouco mais: até 5,1 × 10⁻¹⁵ com 5.000
+  partes.
 - `Integers` usa memória e tempo em proporção às partes multiplicadas pelo que há para
   repartir acima dos limites mais baixos. Para repartir milhões, use `Reals` e arredonde, se
   uma pequena diferença não importa. Os dois devolvem um erro se fossem precisar de mais de

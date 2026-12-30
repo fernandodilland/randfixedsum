@@ -7,6 +7,7 @@
 [![crates.io downloads](https://img.shields.io/crates/d/randfixedsum?style=social&logo=rust)](https://crates.io/crates/randfixedsum)
 [![docs.rs](https://img.shields.io/docsrs/randfixedsum?style=social&logo=docsdotrs)](https://docs.rs/randfixedsum)
 [![CI](https://img.shields.io/github/actions/workflow/status/fernandodilland/randfixedsum/ci.yml?style=social&logo=githubactions&label=CI)](https://github.com/fernandodilland/randfixedsum/actions/workflows/ci.yml)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.25804147-blue?style=social&logo=doi)](https://doi.org/10.5281/zenodo.25804147)
 
 合計が指定した値になる乱数を、それぞれ上下限の範囲内で生成します。すべての組み合わせは同じ確率で現れます。
 
@@ -40,10 +41,16 @@ cargo add randfixedsum rand
 - 一度準備すれば、`sample` を何度でも呼び出せます。`rand` 0.10 の任意の乱数生成器を使えます。
 - 指定した上下限では合計を実現できない場合、`new` は、合計がどの範囲になければならないかを示すエラーを返します。
 
+## 論文
+
+すべての組み合わせが同じ確率になることの証明、丸めの影響の上限、そして乱数をその合計で割る方法の偏りの正確な値は、[Fernando Dilland](https://orcid.org/0009-0009-4639-2082) のプレプリント ["Uniform Random Vectors with a Fixed Sum: Proof, Rounding Errors and the Bias of Normalisation"](https://doi.org/10.5281/zenodo.25804147)（2026 年、英語）にまとめてあります。
+
+論文またはこのクレートを引用するときは、[CITATION.cff](../CITATION.cff) を使ってください。
+
 ## 使う前に
 
 - `Reals` は、部分ごとに異なる上下限を指定できません。それには、Python の [drs](https://pypi.org/project/drs/) のような別の手法が必要です。
-- 実数の合計は、末尾の桁の丸めを除いて指定した値になります。0 と 1 の間の部分が 5 個から 5,000 個の標本 8,000 個では、最大の差は 10¹⁶ 分の 2 でした。
+- 実数の合計は、末尾の桁の丸めを除いて指定した値になります。0 と 1 の間の部分が 5 個から 5,000 個の標本 8,000 個では、返された順に足したときの最大の差は、合計の 2.2 × 10⁻¹⁶ 倍でした。正確に足した合計の差はもう少し大きく、5,000 個の部分で最大 5.1 × 10⁻¹⁵ 倍です。
 - `Integers` のメモリと時間は、部分の数と、下限の合計を超えて分配する量との積に比例します。数百万を分配する場合、小さな差が問題にならなければ、`Reals` を使って丸めてください。どちらも、256 MB を超えるメモリが必要になる場合はエラーを返します。
 - 上下限がない場合は、`rand_distr` にあるようなディリクレ分布で十分です。
 - 秘密情報の生成や、賞品のある抽選には向きません。
