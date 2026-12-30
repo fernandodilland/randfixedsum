@@ -1,0 +1,28 @@
+[package]
+name = "randfixedsum"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Random numbers that add up to a total, each one between two limits, with all the combinations equally likely"
+authors = ["Fernando Dilland"]
+license = "MIT"
+repository = "https://github.com/fernandodilland/randfixedsum"
+documentation = "https://docs.rs/randfixedsum"
+readme = "README.md"
+keywords = ["random", "sum", "simplex", "sampling", "simulation"]
+categories = ["mathematics", "simulation", "science"]
+exclude = [".github/", "docs/"]
+
+[dependencies]
+rand_core = "0.10"
+
+[dev-dependencies]
+proptest = "1"
+rand = "0.10"
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
